@@ -1,0 +1,20 @@
+default:
+  image: mcr.microsoft.com/dotnet/sdk:11.0
+
+stages:
+  - test
+  - publish
+
+test_job:
+  stage: test
+  script:
+    - dotnet test TrpoLab3.Tests/TrpoLab3.Tests.csproj -c Release
+
+publish_win:
+  stage: publish
+  script:
+    - dotnet publish TrpoLab3.ConsoleApp/TrpoLab3.ConsoleApp.csproj -c Release -r win-x64 --self-contained true -o publish/win-x64
+  artifacts:
+    name: "TrpoLab3-win-x64"
+    paths:
+      - publish/win-x64/
