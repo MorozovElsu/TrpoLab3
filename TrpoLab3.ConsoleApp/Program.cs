@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Globalization;
 using TrpoLab3.Lib;
+Console.OutputEncoding = System.Text.Encoding.UTF8;
 
 Console.WriteLine("Расчёт объёма усечённого конуса");
 
