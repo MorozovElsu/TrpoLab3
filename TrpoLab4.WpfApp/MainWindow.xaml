@@ -1,0 +1,68 @@
+<Window x:Class="TrpoLab4.WpfApp.MainWindow"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ xmlns:local="clr-namespace:TrpoLab4.WpfApp"
+ Title="Усечённый конус · Вариант 15" Width="800" Height="525" MinWidth="720" MinHeight="480"
+ Background="#FBF8F1" Foreground="#282B30" FontFamily="Segoe UI">
+ <Window.DataContext><local:FrustumViewModel/></Window.DataContext>
+ <Window.Resources>
+  <Style TargetType="TextBox">
+   <Setter Property="FontSize" Value="19"/><Setter Property="Padding" Value="7,3"/>
+   <Setter Property="BorderBrush" Value="#867B68"/>
+  </Style>
+  <Style x:Key="Error" TargetType="TextBlock">
+   <Setter Property="Foreground" Value="#972922"/><Setter Property="TextWrapping" Value="Wrap"/>
+   <Setter Property="MinHeight" Value="24"/>
+  </Style>
+ </Window.Resources>
+ <Grid Margin="24,18">
+  <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+  <DockPanel LastChildFill="True">
+   <StackPanel DockPanel.Dock="Right" HorizontalAlignment="Right">
+    <TextBlock Text="Объём, куб. ед." HorizontalAlignment="Right"/>
+    <TextBlock x:Name="Result" Text="{Binding Volume}" FontFamily="Consolas" FontSize="32" Foreground="#893F24"/>
+   </StackPanel>
+   <TextBlock Text="Усечённый конус" VerticalAlignment="Center" FontFamily="Georgia" FontSize="34"/>
+  </DockPanel>
+  <Border Grid.Row="1" BorderBrush="#C8B99F" BorderThickness="0,1" Margin="0,8,0,14">
+   <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="3*"/><ColumnDefinition Width="2*"/></Grid.ColumnDefinitions>
+    <Viewbox Margin="18,9"><Canvas Width="280" Height="170">
+     <Path Data="M 50,122 L 86,35 M 194,35 L 230,122" Stroke="#473F38" StrokeThickness="2"/>
+     <Ellipse Canvas.Left="86" Canvas.Top="18" Width="108" Height="34" Fill="#F4E3CE" Stroke="#473F38" StrokeThickness="2"/>
+     <Path Data="M 50,122 A 90,25 0 0 0 230,122" Stroke="#473F38" StrokeThickness="2"/>
+     <Path Data="M 50,122 A 90,25 0 0 1 230,122" Stroke="#827363" StrokeDashArray="4,3"/>
+     <Path Data="M 140,35 L 194,35 M 140,122 L 230,122 M 140,35 L 140,122" Stroke="#A24625" StrokeThickness="1.5"/>
+     <TextBlock Canvas.Left="158" Canvas.Top="17" Text="r₂"/>
+     <TextBlock Canvas.Left="180" Canvas.Top="123" Text="r₁"/>
+     <TextBlock Canvas.Left="146" Canvas.Top="70" Text="h"/>
+    </Canvas></Viewbox>
+    <StackPanel Grid.Column="1" VerticalAlignment="Center" HorizontalAlignment="Center">
+     <TextBlock Text="Формула объёма" HorizontalAlignment="Center" Margin="0,0,0,9"/>
+     <StackPanel Orientation="Horizontal" TextBlock.FontFamily="Cambria Math" TextBlock.FontSize="22">
+      <TextBlock Text="V = " VerticalAlignment="Center"/>
+      <StackPanel><Border BorderThickness="0,0,0,1" BorderBrush="#282B30" Padding="4,0">
+       <TextBlock Text="πh(r₁² + r₁r₂ + r₂²)"/>
+      </Border><TextBlock Text="3" HorizontalAlignment="Center"/></StackPanel>
+     </StackPanel>
+    </StackPanel>
+   </Grid>
+  </Border>
+  <UniformGrid Grid.Row="2" Columns="3">
+   <StackPanel Margin="5,0">
+    <TextBlock Text="Первый радиус r₁" Margin="0,0,0,4"/>
+    <TextBox x:Name="FirstBox" Text="{Binding First, UpdateSourceTrigger=PropertyChanged}"/>
+    <TextBlock Style="{StaticResource Error}" Text="{Binding FirstError}"/>
+   </StackPanel>
+   <StackPanel Margin="5,0">
+    <TextBlock Text="Второй радиус r₂" Margin="0,0,0,4"/>
+    <TextBox x:Name="SecondBox" Text="{Binding Second, UpdateSourceTrigger=PropertyChanged}"/>
+    <TextBlock Style="{StaticResource Error}" Text="{Binding SecondError}"/>
+   </StackPanel>
+   <StackPanel Margin="5,0">
+    <TextBlock Text="Высота h" Margin="0,0,0,4"/>
+    <TextBox x:Name="HeightBox" Text="{Binding Height, UpdateSourceTrigger=PropertyChanged}"/>
+    <TextBlock Style="{StaticResource Error}" Text="{Binding HeightError}"/>
+   </StackPanel>
+  </UniformGrid>
+ </Grid>
+</Window>
