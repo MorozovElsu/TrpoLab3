@@ -34,3 +34,8 @@ jobs:
           if-no-files-found: error
       - name: Собрать приложение WPF
         run: dotnet build TrpoLab4.WpfApp/TrpoLab4.WpfApp.csproj -c Release
+
+      - name: Собрать веб-приложение MVC
+        run: dotnet build TrpoLab5.WebApp -c Release
+      - name: Проверить GET и POST
+        run: python checks/check_web.py

@@ -11,6 +11,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TrpoLab3.Tests", "TrpoLab3.
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TrpoLab4.WpfApp", "TrpoLab4.WpfApp\TrpoLab4.WpfApp.csproj", "{58F80344-2FCF-4A37-8C90-FA8FB903AB0C}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TrpoLab5.WebApp", "TrpoLab5.WebApp\TrpoLab5.WebApp.csproj", "{82398556-B9DA-434D-9F81-EE2156EEF302}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -69,6 +71,18 @@ Global
 		{58F80344-2FCF-4A37-8C90-FA8FB903AB0C}.Release|x64.Build.0 = Release|Any CPU
 		{58F80344-2FCF-4A37-8C90-FA8FB903AB0C}.Release|x86.ActiveCfg = Release|Any CPU
 		{58F80344-2FCF-4A37-8C90-FA8FB903AB0C}.Release|x86.Build.0 = Release|Any CPU
+		{82398556-B9DA-434D-9F81-EE2156EEF302}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{82398556-B9DA-434D-9F81-EE2156EEF302}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{82398556-B9DA-434D-9F81-EE2156EEF302}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{82398556-B9DA-434D-9F81-EE2156EEF302}.Debug|x64.Build.0 = Debug|Any CPU
+		{82398556-B9DA-434D-9F81-EE2156EEF302}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{82398556-B9DA-434D-9F81-EE2156EEF302}.Debug|x86.Build.0 = Debug|Any CPU
+		{82398556-B9DA-434D-9F81-EE2156EEF302}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{82398556-B9DA-434D-9F81-EE2156EEF302}.Release|Any CPU.Build.0 = Release|Any CPU
+		{82398556-B9DA-434D-9F81-EE2156EEF302}.Release|x64.ActiveCfg = Release|Any CPU
+		{82398556-B9DA-434D-9F81-EE2156EEF302}.Release|x64.Build.0 = Release|Any CPU
+		{82398556-B9DA-434D-9F81-EE2156EEF302}.Release|x86.ActiveCfg = Release|Any CPU
+		{82398556-B9DA-434D-9F81-EE2156EEF302}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

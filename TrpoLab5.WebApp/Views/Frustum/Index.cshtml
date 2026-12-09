@@ -1,0 +1,26 @@
+@model FrustumForm
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Объём усечённого конуса</title><link rel="stylesheet" href="/site.css">
+</head><body><main>
+<header><p>Лабораторная работа 5 · Вариант 15</p><h1>Объём усечённого конуса</h1></header>
+<section class="geometry" aria-label="Геометрическая модель">
+<img src="/frustum.png" alt="Разрез усечённого конуса с радиусами r₁, r₂ и высотой h">
+<div><h2>Формула объёма</h2><p class="formula">V = πh(r₁² + r₁r₂ + r₂²) / 3</p>
+<p>Задайте оба радиуса и высоту в одинаковых единицах.</p></div></section>
+<form asp-controller="Frustum" asp-action="Index" method="post">
+<div class="fields">
+<div><label asp-for="First">Первый радиус, r₁</label>
+<input asp-for="First" required inputmode="decimal" pattern="[+]?(?:[0-9]+(?:[.,][0-9]*)?|[.,][0-9]+)" title="Введите положительное число">
+<span asp-validation-for="First" class="error"></span></div>
+<div><label asp-for="Second">Второй радиус, r₂</label>
+<input asp-for="Second" required inputmode="decimal" pattern="[+]?(?:[0-9]+(?:[.,][0-9]*)?|[.,][0-9]+)" title="Введите положительное число">
+<span asp-validation-for="Second" class="error"></span></div>
+<div><label asp-for="Height">Высота, h</label>
+<input asp-for="Height" required inputmode="decimal" pattern="[+]?(?:[0-9]+(?:[.,][0-9]*)?|[.,][0-9]+)" title="Введите положительное число">
+<span asp-validation-for="Height" class="error"></span></div>
+</div><div class="actions"><button type="submit">Рассчитать объём</button>
+<div><small>Объём, куб. ед.</small><output>@(Model.Volume ?? "—")</output></div></div>
+<div asp-validation-summary="ModelOnly" class="error"></div></form>
+</main></body></html>
